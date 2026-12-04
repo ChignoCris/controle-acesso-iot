@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="csrf" content="{{ csrf_token() }}">
+  <title>{% block titulo %}Controle de Acesso{% endblock %} · Sala Técnica</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='estilo.css') }}">
+</head>
+<body>
+  {% if session.admin %}
+  <header class="topo">
+    <div class="marca">Controle de Acesso <span>Sala Técnica · Porta 01</span></div>
+    <nav>
+      <a href="{{ url_for('painel') }}" class="{{ 'ativo' if request.endpoint == 'painel' }}">Painel</a>
+      <a href="{{ url_for('usuarios') }}" class="{{ 'ativo' if request.endpoint and request.endpoint.startswith('usuario') }}">Usuários</a>
+      <a href="{{ url_for('relatorio') }}" class="{{ 'ativo' if request.endpoint == 'relatorio' }}">Relatório</a>
+      <a href="{{ url_for('configuracoes') }}" class="{{ 'ativo' if request.endpoint == 'configuracoes' }}">Configurações</a>
+      <a href="{{ url_for('sair') }}" class="sair">Sair</a>
+    </nav>
+  </header>
+  {% endif %}
+  <main>
+    {% for categoria, mensagem in get_flashed_messages(with_categories=true) %}
+      <div class="aviso aviso-{{ categoria }}">{{ mensagem }}</div>
+    {% endfor %}
+    {% block conteudo %}{% endblock %}
+  </main>
+  {% block scripts %}{% endblock %}
+</body>
+</html>

@@ -1,0 +1,67 @@
+{% extends "base.html" %}
+{% block titulo %}Painel{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Painel</h1>
+  <span id="conexao" class="etiqueta">conectando...</span>
+</div>
+
+<div id="faixa-alarme" class="faixa-alarme" hidden>
+  <strong>Alarme ligado.</strong> <span id="texto-alarme"></span>
+  <button class="botao" data-acao="alarme_desligar">Desligar alarme</button>
+</div>
+
+<section class="cartoes">
+  <div class="cartao">
+    <div class="rotulo">Dispositivo</div>
+    <div class="valor" id="v-online">-</div>
+    <div class="discreto" id="v-contato"></div>
+  </div>
+  <div class="cartao">
+    <div class="rotulo">Porta</div>
+    <div class="valor" id="v-porta">-</div>
+    <div class="discreto">fecha sozinha após 5 s</div>
+  </div>
+  <div class="cartao">
+    <div class="rotulo">Alarme</div>
+    <div class="valor" id="v-alarme">-</div>
+    <div class="discreto" id="v-ultimo-alarme"></div>
+  </div>
+  <div class="cartao">
+    <div class="rotulo">Presença na sala</div>
+    <div class="valor" id="v-presenca">-</div>
+    <div class="discreto" id="v-horario"></div>
+  </div>
+</section>
+
+<section class="duas-colunas">
+  <div class="bloco">
+    <h2>Comandos</h2>
+    <div class="comandos">
+      <button class="botao primario" data-acao="abrir" data-confirma="Abrir a porta agora?">Abrir porta</button>
+      <button class="botao perigo" data-acao="alarme_ligar">Ligar alarme</button>
+      <button class="botao" data-acao="alarme_desligar">Desligar alarme</button>
+    </div>
+    <p id="retorno-comando" class="discreto"></p>
+
+    <h2>Hoje</h2>
+    <div class="numeros">
+      <div><span id="n-autorizados">0</span>autorizados</div>
+      <div><span id="n-negados">0</span>negados</div>
+      <div><span id="n-alarmes">0</span>alarmes</div>
+    </div>
+  </div>
+
+  <div class="bloco">
+    <h2>Últimos eventos</h2>
+    <table class="tabela">
+      <thead><tr><th>Hora</th><th>Evento</th><th>Usuário</th><th>Credencial</th></tr></thead>
+      <tbody id="eventos"></tbody>
+    </table>
+  </div>
+</section>
+{% endblock %}
+{% block scripts %}
+<script>window.ESTADO_INICIAL = {{ estado | tojson }};</script>
+<script src="{{ url_for('static', filename='painel.js') }}"></script>
+{% endblock %}

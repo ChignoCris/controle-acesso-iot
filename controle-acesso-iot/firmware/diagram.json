@@ -1,0 +1,58 @@
+{
+  "version": 1,
+  "author": "Cristiano Marques da Silva Junior",
+  "editor": "wokwi",
+  "parts": [
+    { "type": "board-esp32-devkit-c-v4", "id": "esp", "top": 0, "left": 0, "attrs": {} },
+    { "type": "wokwi-membrane-keypad", "id": "keypad1", "top": -40, "left": -420, "attrs": {} },
+    { "type": "board-mfrc522", "id": "rfid1", "top": -230, "left": -60, "attrs": {} },
+    { "type": "wokwi-pir-motion-sensor", "id": "pir1", "top": -130, "left": 230, "attrs": {} },
+    { "type": "wokwi-relay-module", "id": "relay1", "top": 40, "left": 240, "attrs": {} },
+    { "type": "wokwi-led", "id": "led1", "top": 150, "left": 250, "attrs": { "color": "green" } },
+    { "type": "wokwi-led", "id": "led2", "top": 150, "left": 300, "attrs": { "color": "red" } },
+    { "type": "wokwi-resistor", "id": "r1", "top": 230, "left": 200, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-resistor", "id": "r2", "top": 230, "left": 290, "rotate": 90, "attrs": { "value": "220" } },
+    { "type": "wokwi-buzzer", "id": "bz1", "top": 140, "left": 370, "attrs": { "volume": "0.2" } }
+  ],
+  "connections": [
+    [ "esp:TX", "$serialMonitor:RX", "", [] ],
+    [ "esp:RX", "$serialMonitor:TX", "", [] ],
+
+    [ "keypad1:R1", "esp:32", "orange", [] ],
+    [ "keypad1:R2", "esp:15", "orange", [] ],
+    [ "keypad1:R3", "esp:4", "orange", [] ],
+    [ "keypad1:R4", "esp:2", "orange", [] ],
+    [ "keypad1:C1", "esp:16", "purple", [] ],
+    [ "keypad1:C2", "esp:17", "purple", [] ],
+    [ "keypad1:C3", "esp:22", "purple", [] ],
+    [ "keypad1:C4", "esp:13", "purple", [] ],
+
+    [ "rfid1:3.3V", "esp:3V3", "red", [] ],
+    [ "rfid1:GND", "esp:GND.2", "black", [] ],
+    [ "rfid1:SDA", "esp:5", "cyan", [] ],
+    [ "rfid1:SCK", "esp:18", "cyan", [] ],
+    [ "rfid1:MOSI", "esp:23", "cyan", [] ],
+    [ "rfid1:MISO", "esp:19", "cyan", [] ],
+    [ "rfid1:RST", "esp:21", "cyan", [] ],
+
+    [ "pir1:VCC", "esp:5V", "red", [] ],
+    [ "pir1:GND", "esp:GND.1", "black", [] ],
+    [ "pir1:OUT", "esp:14", "yellow", [] ],
+
+    [ "relay1:VCC", "esp:5V", "red", [] ],
+    [ "relay1:GND", "esp:GND.1", "black", [] ],
+    [ "relay1:IN", "esp:26", "blue", [] ],
+
+    [ "esp:25", "r1:1", "green", [] ],
+    [ "r1:2", "led1:A", "green", [] ],
+    [ "led1:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:33", "r2:1", "red", [] ],
+    [ "r2:2", "led2:A", "red", [] ],
+    [ "led2:C", "esp:GND.2", "black", [] ],
+
+    [ "esp:27", "bz1:2", "gray", [] ],
+    [ "bz1:1", "esp:GND.2", "black", [] ]
+  ],
+  "dependencies": {}
+}

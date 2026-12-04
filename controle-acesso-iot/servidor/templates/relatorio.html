@@ -1,0 +1,55 @@
+{% extends "base.html" %}
+{% block titulo %}Relatório{% endblock %}
+{% block conteudo %}
+<div class="cabecalho">
+  <h1>Relatório de acessos</h1>
+  <a class="botao" href="{{ url_for('relatorio_csv', **f) }}">Baixar CSV</a>
+</div>
+
+<form method="get" class="filtros">
+  <label>De <input type="date" name="de" value="{{ f.de }}"></label>
+  <label>Até <input type="date" name="ate" value="{{ f.ate }}"></label>
+  <label>Usuário
+    <select name="usuario">
+      <option value="">Todos</option>
+      {% for u in usuarios %}<option value="{{ u.id }}" {{ 'selected' if f.usuario == u.id|string }}>{{ u.nome }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Evento
+    <select name="tipo">
+      <option value="">Todos</option>
+      {% for chave, nome in tipos.items() %}<option value="{{ chave }}" {{ 'selected' if f.tipo == chave }}>{{ nome }}</option>{% endfor %}
+    </select>
+  </label>
+  <label>Status
+    <select name="status">
+      <option value="">Todos</option>
+      <option value="autorizado" {{ 'selected' if f.status == 'autorizado' }}>Autorizado</option>
+      <option value="negado" {{ 'selected' if f.status == 'negado' }}>Negado</option>
+    </select>
+  </label>
+  <button class="botao primario" type="submit">Filtrar</button>
+</form>
+
+<p class="resumo">{{ resumo.total }} eventos · {{ resumo.autorizados }} autorizados · {{ resumo.negados }} negados · {{ resumo.alarmes }} alarmes
+  {% if resumo.total == 500 %}<span class="discreto">(mostrando os 500 mais recentes; o CSV traz todos)</span>{% endif %}</p>
+
+<table class="tabela">
+  <thead><tr><th>Data</th><th>Hora</th><th>Usuário</th><th>Evento</th><th>Status</th><th>Credencial</th></tr></thead>
+  <tbody>
+    {% for e in eventos %}
+    {% set status = status_do_evento(e) %}
+    <tr class="{{ 'linha-alerta' if e.tipo == 'alarme_disparado' }}">
+      <td>{{ e.data_hora | data_br(false) }}</td>
+      <td>{{ e.data_hora[11:] }}</td>
+      <td>{{ e.nome or '-' }}</td>
+      <td>{{ descrever(e) }}</td>
+      <td>{% if status %}<span class="etiqueta {{ 'ok' if status == 'Autorizado' else 'negado' }}">{{ status }}</span>{% endif %}</td>
+      <td>{{ e.credencial or '' }}</td>
+    </tr>
+    {% else %}
+    <tr><td colspan="6" class="discreto">Nenhum evento no período.</td></tr>
+    {% endfor %}
+  </tbody>
+</table>
+{% endblock %}

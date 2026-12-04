@@ -1,0 +1,20 @@
+# Python
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Banco de dados local (tem dados de teste e o segredo da sessão)
+*.db
+*.db-wal
+*.db-shm
+
+# Testes do firmware compilados
+testes/firmware/teste
+testes/firmware/*.exe
+testes/firmware/ArduinoJson/
+
+# Sistema
+.DS_Store
+Thumbs.db
+.vscode/

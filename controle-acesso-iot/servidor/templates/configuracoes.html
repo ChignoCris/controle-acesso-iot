@@ -1,0 +1,26 @@
+{% extends "base.html" %}
+{% block titulo %}Configurações{% endblock %}
+{% block conteudo %}
+<h1>Configurações</h1>
+
+<section class="bloco estreito">
+  <h2>Horário permitido</h2>
+  <p class="discreto">Fora deste horário o acesso é negado e qualquer movimento na sala dispara o alarme.</p>
+  <form method="post" class="formulario em-linha">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <label>Início <input type="time" name="inicio" value="{{ inicio }}" required></label>
+    <label>Fim <input type="time" name="fim" value="{{ fim }}" required></label>
+    <button class="botao primario" type="submit">Salvar</button>
+  </form>
+</section>
+
+<section class="bloco estreito">
+  <h2>Token do leitor RFID</h2>
+  <p class="discreto">Usado pelo leitor na API <code>POST /api/valida-tag</code>, no cabeçalho <code>Authorization: Bearer &lt;token&gt;</code>.
+    Situação: <strong>{{ 'configurado' if tem_token else 'não configurado' }}</strong>.</p>
+  <form method="post" action="{{ url_for('novo_token') }}">
+    <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+    <button class="botao" type="submit">{{ 'Gerar novo token' if tem_token else 'Gerar token' }}</button>
+  </form>
+</section>
+{% endblock %}

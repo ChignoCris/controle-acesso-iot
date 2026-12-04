@@ -1,0 +1,5 @@
+# Bibliotecas usadas no Wokwi (Library Manager)
+Keypad
+PubSubClient
+ArduinoJson
+MFRC522

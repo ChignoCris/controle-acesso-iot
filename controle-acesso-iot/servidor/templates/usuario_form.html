@@ -1,0 +1,27 @@
+{% extends "base.html" %}
+{% block titulo %}{{ 'Editar usuário' if usuario else 'Novo usuário' }}{% endblock %}
+{% block conteudo %}
+<h1>{{ 'Editar usuário' if usuario else 'Novo usuário' }}</h1>
+<form method="post" class="formulario">
+  <input type="hidden" name="csrf" value="{{ csrf_token() }}">
+  <label>Nome
+    <input name="nome" value="{{ form.get('nome', '') }}" required maxlength="80">
+  </label>
+  <label>Código do teclado
+    <input name="codigo" inputmode="numeric" pattern="[0-9]{4,8}" maxlength="8" autocomplete="off"
+           placeholder="{{ 'deixe em branco para manter o atual' if usuario and usuario.codigo_hash else '4 a 8 números' }}">
+    <small>O código é salvo como hash e não pode ser consultado depois.</small>
+  </label>
+  {% if usuario and usuario.codigo_hash %}
+  <label class="linha"><input type="checkbox" name="remover_codigo" value="1"> Remover o código deste usuário</label>
+  {% endif %}
+  <label>Tag RFID (UID)
+    <input name="tag" value="{{ form.get('tag', '') }}" placeholder="ex.: 04:A3:2B:91" maxlength="40">
+    <small>UID lido pelo RC522, em hexadecimal. Deixe em branco para não vincular tag.</small>
+  </label>
+  <div class="comandos">
+    <button class="botao primario" type="submit">Salvar</button>
+    <a class="botao" href="{{ url_for('usuarios') }}">Cancelar</a>
+  </div>
+</form>
+{% endblock %}
